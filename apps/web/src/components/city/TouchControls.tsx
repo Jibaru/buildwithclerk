@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/cn'
 
 const btn =
-  'pointer-events-auto flex h-14 select-none items-center justify-center rounded-xl bg-gray-950/80 text-white ring-[0.5px] ring-white/15 backdrop-blur-md active:bg-purple-500/80'
+  'pointer-events-auto flex h-14 select-none items-center justify-center rounded-xl bg-[#0b0c1a]/90 font-game font-bold tracking-wider text-[#f3efe6] uppercase shadow-[3px_3px_0_rgba(11,12,26,0.6)] ring-[2px] ring-[#f3efe6]/20 backdrop-blur-md active:bg-purple-500/80'
 
 /** On-screen controls for touch devices: hold to drive, tap to enter. Hidden with a mouse. */
 export function TouchControls({

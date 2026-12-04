@@ -32,7 +32,7 @@ export function CityIndex({
       aria-hidden={!open}
     >
       <div className="hairline-b flex items-center justify-between p-4">
-        <h2 className="text-sm font-semibold">{t('index')}</h2>
+        <h2 className="font-game text-lg font-bold tracking-wider uppercase">{t('index')}</h2>
         <button
           type="button"
           onClick={onClose}

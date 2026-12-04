@@ -317,6 +317,12 @@ export function drawPad(ctx: Ctx, x: number, planned: boolean, pulse: number, ne
 }
 
 /** A floating paper label with the place name, like a sign on a post. */
+let labelFont = '700 26px "Barlow Condensed", "Arial Narrow", sans-serif'
+/** Called once the game font is known (next/font generates the family name at build time). */
+export function setLabelFont(family: string): void {
+  labelFont = `700 26px ${family}`
+}
+
 export function drawLabel(
   ctx: Ctx,
   x: number,
@@ -325,11 +331,12 @@ export function drawLabel(
   planned: boolean,
   near: boolean,
 ): void {
-  ctx.font = '600 22px Inter, system-ui, sans-serif'
+  ctx.font = labelFont
   ctx.textBaseline = 'middle'
   ctx.textAlign = 'center'
   const padX = 18
-  const tw = ctx.measureText(title).width
+  const text = title.toUpperCase()
+  const tw = ctx.measureText(text).width
   const w = tw + padX * 2 + 22
   const h = 44
   const bx = x - w / 2
@@ -349,7 +356,7 @@ export function drawLabel(
   ctx.fill()
   ctx.fillRect(bx + padX + 4, y - h / 2 - 2, 12, 4)
   ctx.fillStyle = PALETTE.ink
-  ctx.fillText(title, x + 11, y - h / 2 + 1)
+  ctx.fillText(text, x + 11, y - h / 2 + 2)
 }
 
 /** Lamp posts between places, with a halftone cone of light on the ground. */

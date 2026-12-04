@@ -8,8 +8,9 @@ import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
 import { REPO_URL } from '@/lib/constants'
 
+/** Print-style pills: navy ink with a hard shadow and the condensed game face. */
 const pill =
-  'pointer-events-auto flex h-9 items-center gap-2 rounded-lg bg-gray-950/80 px-3 text-sm text-white ring-[0.5px] ring-white/15 backdrop-blur-md'
+  'pointer-events-auto flex h-10 items-center gap-2 rounded-lg bg-[#0b0c1a]/90 px-3 font-game text-base font-semibold tracking-wider text-[#f3efe6] uppercase shadow-[3px_3px_0_rgba(11,12,26,0.6)] ring-[2px] ring-[#f3efe6]/15 backdrop-blur-md'
 
 export function CityHud({
   total,
@@ -79,11 +80,11 @@ export function CityHud({
 
       <div className="flex items-end justify-between gap-3">
         <div className={cn(pill, 'h-auto flex-col items-start gap-0.5 py-2')}>
-          <span className="flex items-center gap-2 font-mono text-xs">
+          <span className="flex items-center gap-2 text-lg leading-none">
             <KeyMark className="text-purple-400" />
             <span>0 / {total}</span>
           </span>
-          <span className="text-xs text-gray-400">
+          <span className="font-sans text-xs normal-case tracking-normal text-gray-300">
             {ready
               ? nearTitle
                 ? t('near', { title: nearTitle })
@@ -92,7 +93,7 @@ export function CityHud({
           </span>
         </div>
         <div className={cn(pill, 'hidden sm:flex')}>
-          <span className="text-xs text-gray-400">{t('controls')}</span>
+          <span className="text-sm text-gray-300">{t('controls')}</span>
         </div>
       </div>
     </div>

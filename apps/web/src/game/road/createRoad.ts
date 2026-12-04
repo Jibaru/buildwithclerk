@@ -15,16 +15,32 @@ import {
   ROAD_BOTTOM,
   SPACING,
   type Stop,
+  setLabelFont,
+  toScreenY,
   type View,
   wrap,
   wrapDelta,
 } from './world'
+
+export type Anchor = {
+  slug: string
+  /** Screen-space (CSS px) centre x and top y of the place, and its width. */
+  x: number
+  top: number
+  width: number
+  /** Why it is focused: the pointer is over it, or the van is parked there. */
+  reason: 'hover' | 'near'
+}
 
 export type DriveEvents = {
   onProgress: (ratio: number) => void
   onReady: () => void
   onNear: (slug: string | null) => void
   onEnter: (slug: string) => void
+  /** The focused place changed (hovered with a pointer, or parked at). */
+  onFocus?: (slug: string | null) => void
+  /** Every frame while a place is focused: where it is on screen. */
+  onAnchor?: (anchor: Anchor | null) => void
 }
 
 export type DriveHandle = {
@@ -80,6 +96,14 @@ export function createRoad(
   let time = 0
   let destroyed = false
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const gameFont = getComputedStyle(document.documentElement).getPropertyValue('--font-game').trim()
+  if (gameFont) {
+    setLabelFont(gameFont)
+    document.fonts.load(`700 26px ${gameFont}`).catch(() => {})
+  }
+  let hover: Stop | null = null
+  let focused: Stop | null = null
+  let lastAnchorSlug: string | null = null
 
   const start = world.stops[0]
   van.x = start ? wrap(start.x - SPACING * 0.45, world.length) : 0
@@ -162,9 +186,27 @@ export function createRoad(
     window.clearTimeout(holdTimer)
     holdInput = 0
   }
+  const onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse' || frozen) return
+    const hit = hitStop(e.clientX, e.clientY)
+    if (hit?.slug !== hover?.slug) {
+      hover = hit
+      canvas.style.cursor = hit ? 'pointer' : ''
+      updateFocus()
+    }
+  }
+  const onPointerLeave = () => {
+    if (hover) {
+      hover = null
+      canvas.style.cursor = ''
+      updateFocus()
+    }
+  }
   canvas.addEventListener('pointerdown', onPointerDown)
   canvas.addEventListener('pointerup', onPointerUp)
   canvas.addEventListener('pointercancel', onPointerCancel)
+  canvas.addEventListener('pointermove', onPointerMove)
+  canvas.addEventListener('pointerleave', onPointerLeave)
 
   function screenToWorld(sx: number, sy: number): { x: number; y: number } {
     return { x: view.camX + (sx - view.w / 2) / view.zoom, y: view.camY + (sy - view.h / 2) / view.zoom }
@@ -263,7 +305,36 @@ export function createRoad(
     if (best?.slug !== near?.slug) {
       near = best
       events.onNear(near ? near.slug : null)
+      updateFocus()
     }
+  }
+
+  function updateFocus(): void {
+    const next = hover ?? near
+    if (next?.slug !== focused?.slug) {
+      focused = next
+      events.onFocus?.(focused ? focused.slug : null)
+    }
+  }
+
+  function emitAnchor(): void {
+    if (!events.onAnchor) return
+    if (!focused) {
+      if (lastAnchorSlug !== null) {
+        lastAnchorSlug = null
+        events.onAnchor(null)
+      }
+      return
+    }
+    const dx = wrapDelta(view.camX, focused.x, world.length)
+    lastAnchorSlug = focused.slug
+    events.onAnchor({
+      slug: focused.slug,
+      x: view.w / 2 + dx * view.zoom,
+      top: toScreenY(view, GROUND_Y - focused.building.height),
+      width: focused.building.width * view.zoom,
+      reason: hover && hover.slug === focused.slug ? 'hover' : 'near',
+    })
   }
 
   function render(): void {
@@ -292,7 +363,7 @@ export function createRoad(
     for (const { s, dx } of visible) {
       const x = view.camX + dx
       const planned = s.status === 'planned'
-      const isNear = near?.slug === s.slug
+      const isNear = near?.slug === s.slug || focused?.slug === s.slug
       // Labels float above the building but never under the HUD at the top of the screen.
       const topLimit = view.camY - view.h / 2 / view.zoom + 120 / view.zoom + 44
       drawLabel(ctx, x, Math.max(GROUND_Y - s.building.height - 40, topLimit), s.title, planned, isNear)
@@ -356,6 +427,7 @@ export function createRoad(
       keys.clear()
     }
     render()
+    emitAnchor()
     raf = requestAnimationFrame(frame)
   }
 
@@ -395,6 +467,8 @@ export function createRoad(
       canvas.removeEventListener('pointerdown', onPointerDown)
       canvas.removeEventListener('pointerup', onPointerUp)
       canvas.removeEventListener('pointercancel', onPointerCancel)
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerleave', onPointerLeave)
       canvas.remove()
     },
   }

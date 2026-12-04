@@ -58,7 +58,7 @@ export function ProjectPanel({
             <header className="hairline-b flex items-start justify-between gap-4 p-5">
               <div className="flex flex-col gap-1">
                 {hero ? <p className="text-xs font-medium text-purple-300">{hero.name[locale]}</p> : null}
-                <h2 id="panel-title" className="text-2xl font-semibold tracking-tight">
+                <h2 id="panel-title" className="font-game text-3xl font-bold tracking-wide uppercase">
                   <span className="mr-2 font-mono text-sm font-normal text-gray-500">
                     {String(project.number).padStart(2, '0')}
                   </span>

@@ -7,7 +7,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ThemeProvider } from 'next-themes'
 import { routing } from '@/i18n/routing'
 import { SITE_URL } from '@/lib/constants'
-import { geistMono, inter } from '@/lib/fonts'
+import { barlow, geistMono, inter } from '@/lib/fonts'
 import '@/styles/globals.css'
 
 export function generateStaticParams() {
@@ -32,7 +32,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   setRequestLocale(locale)
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${geistMono.variable}`}>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${inter.variable} ${geistMono.variable} ${barlow.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
         <ClerkProvider signInUrl={`/${locale === 'en' ? '' : `${locale}/`}sign-in`} afterSignOutUrl="/">
           <NextIntlClientProvider>

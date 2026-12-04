@@ -6,6 +6,7 @@
 @theme static {
   --font-sans: var(--bwc-font-sans);
   --font-mono: var(--bwc-font-mono);
+  --font-game: var(--font-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
 
   --color-purple-50: var(--bwc-purple-50);
   --color-purple-100: var(--bwc-purple-100);
@@ -156,4 +157,16 @@
   .dark & {
     background-image: radial-gradient(color-mix(in srgb, white 12%, transparent) 1px, transparent 1px);
   }
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1.12) translateY(-6%);
+  }
+}
+@utility animate-kenburns {
+  animation: kenburns 14s ease-in-out infinite alternate;
 }

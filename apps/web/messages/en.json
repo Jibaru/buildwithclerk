@@ -122,5 +122,9 @@
     "left": "Drive left",
     "right": "Drive right",
     "enter": "Enter"
+  },
+  "preview": {
+    "open": "Open",
+    "project": "Project"
   }
 }

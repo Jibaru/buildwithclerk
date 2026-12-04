@@ -122,5 +122,9 @@
     "left": "Ir a la izquierda",
     "right": "Ir a la derecha",
     "enter": "Entrar"
+  },
+  "preview": {
+    "open": "Abrir",
+    "project": "Proyecto"
   }
 }

@@ -41,6 +41,7 @@ Arcade 1D car: 520 u/s² accel, 900 u/s² brake, 560 u/s top speed, drag proport
 
 - The road is a loop 29 × 1,040 units long; positions wrap. Place *i* stands behind the road at `x = (i + 0.5) × 1040`, with a lit pad on the lane in front of it and a lamp post halfway to the next place. Planned projects get a grey pad, dark windows and a grey label.
 - Each place is an illustrated archetype from `apps/web/src/game/road/buildings/` (castle for Last Run, lighthouse for Uptime Pages, antenna hangar for Relay, pit lane for relay CLI and Clerk Van Run, crypt for Vault, harbour for Exodus, glass villa for Concierge and Maca, casino tower for the site itself, and so on; the slug → archetype map is `places.ts`). A paper label on a post names it.
+- Hovering a place with the mouse, or parking at it, pops a **preview card** over the building (`PlacePreview`): a screenshot of the live demo panning slowly (`public/previews/<slug>.webp`, captured by `scripts/previews/capture.mjs`) or the illustrated building for planned projects, the hero feature, the tagline and an Open button. The previews of the focused place and its two neighbours are preloaded so the card never pops in empty.
 - Within 90 units of a pad the HUD shows "Press E to enter". E opens the HTML panel with the project; the URL becomes `/?at=<slug>`; the van freezes while the panel is open.
 - Tapping a place anywhere on screen drives the van there (shortest way around the loop) and opens it on arrival.
 
@@ -90,6 +91,7 @@ There is no difficulty curve. Progression is the key count and the growing set o
 - **Layers** (parallax factor): stars and three faint searchlight beams (0.04), far mountains (0.12), near hills (0.22), a far tree line (0.4), the buildings with their trees and lamp posts (1), the road with a scrolling dashed centre line (1), foreground bushes (1.25).
 - **The van**: `public/sprites/van-body.png` and `van-wheel.png` are rendered from the real Clerk Van model (`apps/web/scripts/van/render-van.mjs`) in a cel-shaded, inked side view, so the livery is exact; the wheels are separate sprites so they spin. 250 units long on screen.
 - **Mobile and desktop first**: the camera zoom fits 800 units of height on landscape screens and at least 760 units of width on portrait phones, so a whole building and the road always fit; on touch, ◀ ▶ and Enter buttons appear.
+- **Type**: Barlow Condensed (`--font-game`), bold uppercase with wide tracking, on the sign labels (drawn on the canvas), the HUD pills, the touch buttons, the preview cards and the panel titles; Inter stays for running text. HUD pills are navy ink with a hard offset shadow, cards are paper with a 2.5 px ink ring and a hard shadow, like the labels.
 - **UI / HUD**: clerk.com-style dark pills: logo top-left; All projects, GitHub, language and sign-in top-right; keys counter plus the contextual hint bottom-left; controls bottom-right. Project panel slides from the right (bottom sheet on phones).
 
 ## Audio
@@ -127,6 +129,7 @@ Credits ship in `apps/web/public/models/CREDITS.md`.
 
 ## Changelog
 
+- 2026-12-04 (later): hover/park preview cards with live-demo screenshots, and the condensed poster typeface across the game layer.
 - 2026-12-04: rebuilt in 2D. The 3D diorama is gone: a side-view night road drawn with Canvas 2D in a screen-print style (ink, halftone, warm windows), illustrated building archetypes per project, the van as cel-shaded sprites rendered from the model, mobile-first controls.
 - 2026-11-23: thirteen products from the Jibaru, crafter-station and crafter-games repositories joined the loop (places 16–28); the loop grew 1.65× to keep neighbours 80 m apart.
 - 2026-10-19: GDD created after a three-round design interview.
