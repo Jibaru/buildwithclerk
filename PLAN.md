@@ -63,7 +63,7 @@ Analytics: Vercel Analytics on the site only. Nothing in the examples.
 | M9 | Music, SFX, drive polish | Engine and ambient audio, music, door animation at pads, achievements, `/u/[username]` |
 | Launch | | Six live projects plus the site |
 
-Each project gets a short design interview right before its milestone starts. The non-negotiables are already fixed in the catalog.
+Each project gets a short design interview right before its milestone starts. The non-negotiables are already fixed in the catalog backlog. Since 2026-12-04 the registry lists only products that exist: a milestone project joins the road the day it ships, not before.
 
 ## Contributions
 

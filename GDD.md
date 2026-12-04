@@ -20,7 +20,7 @@ Walk to a building (5–15 s). Read its door sign, press E, and a panel slides o
 
 1. Night-time pixel city fades in from black over 0.6 s; Clerk HQ sits in the plaza under the title "Clerk City". Music is off. A HUD at the bottom shows keys `0/7`, XP `0`, and a play button for the music.
 2. The player stands in front of Clerk HQ. A floating hint says "WASD or arrows to walk · E to enter" (desktop) or "Tap anywhere to walk" (touch). Moving dismisses it.
-3. The nearest building (Last Run, in the Arcade district north of the plaza) has a glowing door sign. Walking into its door zone shows the prompt "E · Last Run".
+3. The nearest building (Petdex, the first place down the road) has a glowing door sign. Walking into its door zone shows the prompt "E · Petdex".
 4. Pressing E opens the project panel. Closing it with Esc grants the first XP (+10, "visited") with a soft chime, and the HUD counter ticks up.
 
 ## Controls
@@ -39,8 +39,8 @@ Arcade 1D car: 520 u/s² accel, 900 u/s² brake, 560 u/s top speed, drag proport
 
 ### Places and the project panel
 
-- The road is a loop 29 × 1,040 units long; positions wrap. Place *i* stands behind the road at `x = (i + 0.5) × 1040`, with a lit pad on the lane in front of it and a lamp post halfway to the next place. Planned projects get a grey pad, dark windows and a grey label.
-- Each place is an illustrated archetype from `apps/web/src/game/road/buildings/` (castle for Last Run, lighthouse for Uptime Pages, antenna hangar for Relay, pit lane for relay CLI and Clerk Van Run, crypt for Vault, harbour for Exodus, glass villa for Concierge and Maca, casino tower for the site itself, and so on; the slug → archetype map is `places.ts`). A paper label on a post names it.
+- The road is a loop *n* × 1,040 units long (14 places today: the site plus thirteen products); positions wrap. Place *i* stands behind the road at `x = (i + 0.5) × 1040`, with a lit pad on the lane in front of it and a lamp post halfway to the next place. Projects still building get a grey pad, dark windows and a grey label.
+- Each place is an illustrated archetype from `apps/web/src/game/road/buildings/` (casino tower for the site, fairground for Petdex, pit lane for Clerk Van Run, hangar for Clerk Anywhere, data centre for Blaze, colonnade for Elements, glass villa for Maca, library for LaTeX API, and so on; the slug → archetype map is `places.ts`). Archetypes with no product yet (castle, lighthouse, antenna, crypt, harbour…) stay in the kit for the backlog. A paper label on a post names it.
 - Hovering a place with the mouse, or parking at it, pops a **preview card** over the building (`PlacePreview`): a screenshot of the live demo panning slowly (`public/previews/<slug>.webp`, captured by `scripts/previews/capture.mjs`) or the illustrated building for planned projects, the hero feature, the tagline and an Open button. The previews of the focused place and its two neighbours are preloaded so the card never pops in empty.
 - Within 90 units of a pad the HUD shows "Press E to enter". E opens the HTML panel with the project; the URL becomes `/?at=<slug>`; the van freezes while the panel is open.
 - Tapping a place anywhere on screen drives the van there (shortest way around the loop) and opens it on arrival.
@@ -114,13 +114,13 @@ Credits ship in `apps/web/public/models/CREDITS.md`.
 ## Milestones
 
 1. **M1: Core verb**: the player walks on a placeholder tilemap with collision, camera follow and deadzone, keyboard and tap-to-walk. No buildings. Screenshot: a character on a grey grid.
-2. **M2: Loop**: one building (Last Run) with a door zone, prompt, HTML panel open/close with URL sync, and the visit XP tick. Screenshot: panel open over the dimmed city.
+2. **M2: Loop**: one building with a door zone, prompt, HTML panel open/close with URL sync, and the visit XP tick. Screenshot: panel open over the dimmed city.
 3. **M3: Content**: the real 64×40 map with five districts, night lighting, all v1 buildings (shipped or scaffold), avatar picker, keys redeemable end to end against one live demo, achievements persisted.
 4. **M4: Juice and ship**: six tracks with crossfade, all SFX, particles and shake, reduced-motion path, static hero fallback, gamepad, `/u/<username>` card.
 
 ## Out of scope for v1
 
-- Other players visible in real time ("ghosts"). Planned for v2 on the Go server from Couch Code.
+- Other players visible in real time ("ghosts"). Planned for v2.
 - Building interiors as Phaser scenes. The panel is the interior.
 - Virtual d-pad on touch. Tap-to-walk only.
 - Avatar customization beyond the 8 presets.
@@ -129,6 +129,7 @@ Credits ship in `apps/web/public/models/CREDITS.md`.
 
 ## Changelog
 
+- 2026-12-04 (registry): only products that exist are on the road. The fifteen planned in-repo examples left the registry for the catalog backlog; the thirteen real products are places 1–13 and the loop is 14 × 1,040.
 - 2026-12-04 (later): hover/park preview cards with live-demo screenshots, and the condensed poster typeface across the game layer.
 - 2026-12-04: rebuilt in 2D. The 3D diorama is gone: a side-view night road drawn with Canvas 2D in a screen-print style (ink, halftone, warm windows), illustrated building archetypes per project, the van as cel-shaded sprites rendered from the model, mobile-first controls.
 - 2026-11-23: thirteen products from the Jibaru, crafter-station and crafter-games repositories joined the loop (places 16–28); the loop grew 1.65× to keep neighbours 80 m apart.
