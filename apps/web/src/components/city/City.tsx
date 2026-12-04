@@ -2,10 +2,11 @@
 
 import type { Locale, Project } from '@buildwithclerk/registry'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { DriveHandle } from '@/game/drive/createDrive'
+import type { DriveHandle } from '@/game/road/createRoad'
 import { CityHud } from './CityHud'
 import { CityIndex } from './CityIndex'
 import { ProjectPanel } from './ProjectPanel'
+import { TouchControls } from './TouchControls'
 
 export function City({
   projects,
@@ -31,9 +32,9 @@ export function City({
     let handle: DriveHandle | null = null
     let cancelled = false
     const { projects: initialProjects, initialSlug: startAt } = mountArgs.current
-    import('@/game/drive/createDrive').then(({ createDrive }) => {
+    import('@/game/road/createRoad').then(({ createRoad }) => {
       if (cancelled || !host.current) return
-      handle = createDrive(host.current, initialProjects, {
+      handle = createRoad(host.current, initialProjects, {
         startAt,
         onProgress: setProgress,
         onReady: () => setReady(true),
@@ -67,8 +68,14 @@ export function City({
   const nearTitle = near ? (projects.find((p) => p.slug === near)?.title ?? null) : null
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-[#eef3f6]">
+    <div className="relative h-dvh w-full overflow-hidden bg-[#070a1f]">
       <div ref={host} className="absolute inset-0 [&>canvas]:size-full" />
+      <TouchControls
+        enabled={ready && !open && !indexOpen}
+        canEnter={near !== null}
+        onInput={(dir) => game.current?.setInput(dir)}
+        onEnter={() => game.current?.enter()}
+      />
       <CityHud
         total={projects.length}
         ready={ready}

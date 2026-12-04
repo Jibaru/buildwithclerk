@@ -1,14 +1,14 @@
 # Clerk Drive (Build with Clerk · the landing)
 
-> You drive the Clerk Van around one loop of road. Every place along the road is a product built with Clerk: park at its pad, step in, and take its key.
+> You drive the Clerk Van down one night road, drawn like a screen print. Every place along the road is a product built with Clerk: park at its pad, step in, and take its key.
 
 | | |
 | --- | --- |
-| Engine | Three.js r186 inside the Next.js 16 site at `apps/web` (no physics engine; arcade bicycle model) |
-| Platform | web: desktop with keyboard, phones with tap-to-drive |
-| View | third-person chase camera behind the van (Crazy Taxi / GTA III style), FOV 50 widening with speed |
+| Engine | Canvas 2D, hand-rolled, inside the Next.js 16 site at `apps/web` (`src/game/road`); no framework |
+| Platform | web, mobile and desktop first: hold-to-drive and tap-to-drive on touch, arrows on keyboard |
+| View | side view: the van drives left or right along a road with parallax mountains, tree lines and a starry sky; the camera follows with look-ahead |
 | Scope | a hub, not a racing game: one loop, twenty-nine places, zero failure states |
-| References | the Clerk Van viewer (lime ground, soft sun, ACES), Crazy Taxi (chase cam, pick-ups), Kenney kits (toy diorama look) |
+| References | the "Hit the auth jackpot" Clerk illustration (night, halftone, inked outlines, warm windows), vintage travel posters, Crazy Taxi (pick a place, drive there) |
 
 The landing page **is** the drive: `/` is the canvas, full viewport, no scroll. "All projects" in the HUD lists every place and the van drives there by road. `/p/[slug]` is the full page and `/?at=slug` parks you at a place with its panel open. Everything reads the project registry.
 
@@ -27,22 +27,22 @@ Walk to a building (5–15 s). Read its door sign, press E, and a panel slides o
 
 | Action | Keyboard | Touch |
 | --- | --- | --- |
-| Accelerate / reverse | W / S or ↑ / ↓ | tap a place or the road: the van drives there by road |
-| Steer | A / D or ← / → | automatic while driving to a tap target |
-| Brake | Space | automatic at the pad |
-| Enter the place | E / Enter at a pad | the van opens the place on arrival |
+| Drive left / right | ← → or A / D (↑ ↓ and W / S also work) | hold the ◀ ▶ buttons, or hold a side of the screen |
+| Brake | Space | release |
+| Drive to a place | tap it with the mouse | tap it: the van drives there and opens it on arrival |
+| Enter the place | E / Enter at a pad | Enter button, or tap the van or the place |
 | Close panel | Esc | tap outside / swipe down |
 
-Arcade car: 9 m/s² accel, 16 m/s top speed on asphalt and 9 m/s on grass, 32° max steer with a 3.75 m wheelbase bicycle model, steering authority scaled by speed so the van never spins in place. Wheels roll and the front pivots steer using the model's `Wheel_*` and `Steer_*` nodes.
+Arcade 1D car: 520 u/s² accel, 900 u/s² brake, 560 u/s top speed, drag proportional to speed. Pressing against the direction of travel brakes first, then the van turns around (the sprite flips). Wheels spin with distance; the body bobs slightly at speed; headlights cast a cone, tail lights glow when braking.
 
 ## Mechanics
 
 ### Places and the project panel
 
-- The track is a closed Catmull-Rom loop (~1,150 m). Place *i* sits at arc ratio `(i+0.5)/29`, alternating left and right, 34 m from the centreline, with a 5 m driveway to a purple parking pad 15 m out. Planned projects get a gray pad and desaturated models.
-- Each place is composed from Kenney kit pieces in `apps/web/src/game/drive/places.ts` (castle with four towers for Last Run, a lighthouse on the rocks for Uptime Pages, an antenna station for Relay, a pit lane for relay CLI, a crypt behind iron fences for Vault, a harbour with a cargo ship for Exodus, a mansion for Concierge, and so on). A floating sign names it.
-- Within 7 m of a pad the HUD shows "Press E to enter". E opens the HTML panel with the project; the URL becomes `/?at=<slug>`; the van freezes while the panel is open.
-- The van cannot drive through a place: a circle-versus-box push keeps it outside each place's footprint.
+- The road is a loop 29 × 1,040 units long; positions wrap. Place *i* stands behind the road at `x = (i + 0.5) × 1040`, with a lit pad on the lane in front of it and a lamp post halfway to the next place. Planned projects get a grey pad, dark windows and a grey label.
+- Each place is an illustrated archetype from `apps/web/src/game/road/buildings/` (castle for Last Run, lighthouse for Uptime Pages, antenna hangar for Relay, pit lane for relay CLI and Clerk Van Run, crypt for Vault, harbour for Exodus, glass villa for Concierge and Maca, casino tower for the site itself, and so on; the slug → archetype map is `places.ts`). A paper label on a post names it.
+- Within 90 units of a pad the HUD shows "Press E to enter". E opens the HTML panel with the project; the URL becomes `/?at=<slug>`; the van freezes while the panel is open.
+- Tapping a place anywhere on screen drives the van there (shortest way around the loop) and opens it on arrival.
 
 ### Keys
 
@@ -86,10 +86,10 @@ There is no difficulty curve. Progression is the key count and the growing set o
 
 ## Art direction
 
-- **Style**: photoreal-leaning diorama. The real backdrop is the `alps_field` HDRI from Poly Haven, used both as the sky and as image-based lighting, so the van's paint and glass reflect a real sky and the mountains on the horizon are photographic. In front of it, procedural foothills with a PBR splat terrain (ambientCG Grass005, Ground037 dirt, Rock051 by slope and height, a worn dirt strip along the shoulder), a Poly Haven `asphalt_02` road with painted markings, gravel shoulders and driveways.
-- **Vegetation**: ~900 procedural trees from ez-tree (oak, ash, aspen, pine, bushes; instanced per variant with wind sway), 90k GPU grass blades within 45 m of the road, ~1,500 photoscanned ferns, grass clumps, dandelions and wildflowers from Poly Haven in the belt, ~300 photoscanned rocks and boulders on slopes, young firs and dead trunks. Everything instanced; the whole landscape is ~40 draw calls.
-- **Light**: the sun direction is read from the brightest texel of the HDRI; one warm directional light (2.0) with 2048² shadows following the van, a soft hemisphere fill (0.55), environment intensity 0.9. ACES tone mapping. Fog `#bfcdd9` from 250 m so the terrain melts into the haze.
-- **Places** still come from Kenney kits (stylised); the van and the landscape are the realistic layer. Swapping places for realistic kits is a later pass.
+- **Style**: a screen-printed night illustration, after the Clerk "Hit the auth jackpot" piece: ink outlines (2 px at zoom 1), flat fills, halftone-dot shading on the side away from the light, warm windows (yellow, orange, pink) glowing against a navy sky, purple `#6c47ff` only on the pads, labels and accents. A 16 % halftone screen and a vignette sit over the whole frame so photos, sprites and vectors share one finish. Everything is drawn with the Canvas 2D API from `src/game/road/style.ts` helpers (`fillShaded`, `ink`, `glowWindow`, `tree`, `bush`); no textures except the van sprites.
+- **Layers** (parallax factor): stars and three faint searchlight beams (0.04), far mountains (0.12), near hills (0.22), a far tree line (0.4), the buildings with their trees and lamp posts (1), the road with a scrolling dashed centre line (1), foreground bushes (1.25).
+- **The van**: `public/sprites/van-body.png` and `van-wheel.png` are rendered from the real Clerk Van model (`apps/web/scripts/van/render-van.mjs`) in a cel-shaded, inked side view, so the livery is exact; the wheels are separate sprites so they spin. 250 units long on screen.
+- **Mobile and desktop first**: the camera zoom fits 800 units of height on landscape screens and at least 760 units of width on portrait phones, so a whole building and the road always fit; on touch, ◀ ▶ and Enter buttons appear.
 - **UI / HUD**: clerk.com-style dark pills: logo top-left; All projects, GitHub, language and sign-in top-right; keys counter plus the contextual hint bottom-left; controls bottom-right. Project panel slides from the right (bottom sheet on phones).
 
 ## Audio
@@ -101,13 +101,9 @@ There is no difficulty curve. Progression is the key count and the growing set o
 
 | Key | Description | Source | Status |
 | --- | --- | --- | --- |
-| clerk_van | The van, rigged pivots, 139k tris | jibaru/clerk-van (CC BY 4.0 base model) | done |
-| kits/* | 133 low-poly pieces across 18 Kenney kits for the places, copied by `scripts/copy-kits.ts` | kenney:* (CC0) | done |
-| textures/* | alps_field 2k HDRI; asphalt_02; Grass005, Ground037, Rock051, Gravel023 at 512 px | polyhaven:*, ambientcg:* (CC0) | done |
-| real/* | 16 decimated Poly Haven photoscans (plants, rocks, trunk, sapling) | polyhaven:* (CC0) | done |
-| trees | ez-tree procedural variants generated at startup | @dgreenheck/ez-tree (MIT) | done |
-| road texture | Asphalt with lines, drawn on a canvas at runtime | procedural | done |
-| signs | Canvas sprites per place | procedural | done |
+| van-body, van-wheel | Side-view cel-shaded sprites of the Clerk Van, rendered from the model by `scripts/van/render-van.mjs` | jibaru/clerk-van (CC BY 4.0 base model) | done |
+| buildings | 24 illustrated archetypes drawn in code (`src/game/road/buildings`) | procedural | done |
+| backdrop | Sky, stars, beams, mountains, tree lines, road, bushes, lamps, labels, pads | procedural | done |
 | music-* | Six loops, see Audio | generate (Suno) | todo |
 | sfx-* | Engine loop, horn, pad chime, panel open/close, key | synthesize | todo |
 
@@ -131,6 +127,7 @@ Credits ship in `apps/web/public/models/CREDITS.md`.
 
 ## Changelog
 
+- 2026-12-04: rebuilt in 2D. The 3D diorama is gone: a side-view night road drawn with Canvas 2D in a screen-print style (ink, halftone, warm windows), illustrated building archetypes per project, the van as cel-shaded sprites rendered from the model, mobile-first controls.
 - 2026-11-23: thirteen products from the Jibaru, crafter-station and crafter-games repositories joined the loop (places 16–28); the loop grew 1.65× to keep neighbours 80 m apart.
 - 2026-10-19: GDD created after a three-round design interview.
 - 2026-10-21 (later): realistic landscape: HDRI sky and IBL, PBR splat terrain, PBR road, ez-tree forests, GPU grass, Poly Haven photoscans. Built by two parallel agents (environment, vegetation) and integrated.

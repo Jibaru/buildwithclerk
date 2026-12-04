@@ -114,10 +114,13 @@
     "close": "Cerrar",
     "signIn": "Iniciar sesión",
     "loading": "Cargando la van… {percent}%",
-    "hint": "Conduce hasta un lugar y pulsa E",
+    "hint": "Conduce hasta un lugar y pulsa E, o tócalo",
     "near": "Pulsa E para entrar a {title}",
-    "controls": "WASD / flechas conducir · espacio frenar · E entrar · Esc cerrar · toca para ir",
+    "controls": "← → conducir · espacio frenar · E entrar · Esc cerrar · toca un lugar para ir",
     "fullPage": "Página completa",
-    "indexHint": "Elige un proyecto y la van conduce hasta allí. Idioma: {locale}"
+    "indexHint": "Elige un proyecto y la van conduce hasta allí. Idioma: {locale}",
+    "left": "Ir a la izquierda",
+    "right": "Ir a la derecha",
+    "enter": "Entrar"
   }
 }

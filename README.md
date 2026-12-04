@@ -1,13 +1,13 @@
 # Build with Clerk
 
-A gallery of real products built with [Clerk](https://clerk.com), each one a complete, clonable example that leads with a single Clerk feature. The gallery itself is a small game: you drive the Clerk Van around a 3D loop where every place is a project and every live demo hands you a key.
+A gallery of real products built with [Clerk](https://clerk.com), each one a complete, clonable example that leads with a single Clerk feature. The gallery itself is a small game: you drive the Clerk Van down a 2D night road, drawn like a screen print, where every place is a project and every live demo hands you a key.
 
 **Site:** https://buildwithclerk.com (soon)
 
 ## What lives here
 
 ```
-apps/web            The site and the drive (Next.js 16, Three.js)
+apps/web            The site and the road (Next.js 16, Canvas 2D)
 examples/<slug>     One self-contained product per folder, clonable on its own
 packages/registry   Typed metadata for every project; feeds the drive and the pages
 packages/ui         Shared design tokens (Clerk's palette, type scale, motion)

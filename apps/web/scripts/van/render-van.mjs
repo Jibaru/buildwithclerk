@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
 /**
  * Renders the Clerk Van (scripts/van/clerk_van.glb) into flat, inked 2D side-view sprites for
  * the side-scrolling game:
@@ -18,8 +20,6 @@
  * dump node names, material list and bounding boxes for debugging.
  */
 import { createRequire } from 'node:module'
-import { createServer } from 'node:http'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -139,7 +139,8 @@ try {
   const debugDir = flag('--debug-dir')
   if (debugDir && result.layers) {
     mkdirSync(debugDir, { recursive: true })
-    for (const [name, png] of Object.entries(result.layers)) writeFileSync(path.join(debugDir, `layer-${name}.png`), Buffer.from(png.split(',')[1], 'base64'))
+    for (const [name, png] of Object.entries(result.layers))
+      writeFileSync(path.join(debugDir, `layer-${name}.png`), Buffer.from(png.split(',')[1], 'base64'))
     console.log('wrote debug layers to', debugDir)
   }
   const infoPath = flag('--info')

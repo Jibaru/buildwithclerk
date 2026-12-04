@@ -5,14 +5,14 @@ Decisions from the design interview on 2026-10-19. The city's game design is in 
 ## What we are building
 
 - **buildwithclerk.com**: an official Clerk gallery of real products built with Clerk, started in `jibaru/buildwithclerk` and moved to the `clerk` GitHub org once five or more projects are live.
-- **The landing is the drive.** `/` is one viewport with no scroll: you drive the Clerk Van (3D, Three.js) around a single road loop and every place along it is a project, built from Kenney kits (castle, lighthouse, harbour, mansion, pit lane...). Parking at a place opens a side panel with the project. `/p/[slug]` stays as the full, indexable page and deep-link target (`/?at=slug` parks you there with the panel open). Decided on 2026-10-21 after a gallery grid and a 2D pixel city both felt generic.
+- **The landing is the drive.** `/` is one viewport with no scroll: you drive the Clerk Van (2D, Canvas, screen-print night illustration) along a single road and every place along it is an illustrated building per project (castle, lighthouse, harbour, villa, pit lane...). Parking at a place opens a side panel with the project. Rebuilt in 2D on 2026-12-04, mobile and desktop first. `/p/[slug]` stays as the full, indexable page and deep-link target (`/?at=slug` parks you there with the panel open). Decided on 2026-10-21 after a gallery grid and a 2D pixel city both felt generic.
 - The site is project #0: it dogfoods Clerk (custom sign-in with Clerk Elements, anonymous → account, server-side XP and achievements, avatar in user metadata).
 - English first, Spanish second. Site and READMEs fully bilingual (`/` and `/es`); product UIs English with Spanish where cheap; Godot and the CLI English only in v1.
 
 ## Monorepo
 
 ```
-apps/web                 Next.js 16, Tailwind v4, next-intl, motion 12, Three.js, ez-tree
+apps/web                 Next.js 16, Tailwind v4, next-intl, motion 12, Canvas 2D road in src/game/road
 examples/<slug>/         Self-contained, clonable with degit; own Clerk app; own .env.example
 examples/<slug>/project.mdx   Content for /p/[slug]: what it shows, key moments, run locally
 packages/registry        Zod schema + entries; feeds gallery and city
@@ -42,7 +42,7 @@ One Clerk workspace "Build with Clerk" with one production application per examp
 
 Clerk's tokens as they are: Suisse Intl, Söhne Mono, purple `#6c47ff`, the gray ramp, multi-layer shadows, 0.5 px hairlines, `motion` 12 with ease-out-cubic and bounce-free springs, `prefers-reduced-motion` honoured. Gallery follows the system theme; the city is always dark.
 
-`/`: the Three.js canvas fills the viewport, lime ground and soft sun like the Clerk Van viewer. HUD pills in clerk.com's dark style: logo top-left; "All projects" (an accessible list; picking one makes the van drive there), GitHub, language and sign-in top-right; keys counter and the contextual hint bottom-left; controls bottom-right. A visually hidden project list is server-rendered for crawlers and no-JS.
+`/`: a 2D canvas fills the viewport: a night road drawn like a screen print, after the "Hit the auth jackpot" illustration. HUD pills in clerk.com's dark style: logo top-left; "All projects" (an accessible list; picking one makes the van drive there), GitHub, language and sign-in top-right; keys counter and the contextual hint bottom-left; controls bottom-right. A visually hidden project list is server-rendered for crawlers and no-JS.
 
 `/p/[slug]`: 15 s video or GIF with Live demo / Code buttons; "What it shows" with a link per Clerk feature to its doc; architecture SVG; 3–5 annotated "Key moments" snippets; "Run it locally" with `npx degit` and env vars; the pixel key if you own it.
 

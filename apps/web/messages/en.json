@@ -114,10 +114,13 @@
     "close": "Close",
     "signIn": "Sign in",
     "loading": "Loading the van… {percent}%",
-    "hint": "Drive to a place and press E",
+    "hint": "Drive to a place and press E, or tap it",
     "near": "Press E to enter {title}",
-    "controls": "WASD / arrows drive · space brake · E enter · Esc close · tap to drive there",
+    "controls": "← → drive · space brake · E enter · Esc close · tap a place to drive there",
     "fullPage": "Full page",
-    "indexHint": "Pick a project and the van drives there. Language: {locale}"
+    "indexHint": "Pick a project and the van drives there. Language: {locale}",
+    "left": "Drive left",
+    "right": "Drive right",
+    "enter": "Enter"
   }
 }
