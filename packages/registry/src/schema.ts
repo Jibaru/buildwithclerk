@@ -66,7 +66,7 @@ export const projectSchema = z.object({
     /** True when the repository is private: the code button is hidden and no clone command is shown. */
     repoPrivate: z.boolean().optional(),
     /**
-     * Path inside the monorepo, e.g. `examples/last-run`. `apps/web` for the site.
+     * Path inside the monorepo, e.g. `examples/<slug>`. `apps/web` for the site.
      * `null` for products that live in their own repository.
      */
     path: z.string().nullable(),

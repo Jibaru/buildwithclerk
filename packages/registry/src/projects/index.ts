@@ -5,8 +5,8 @@ const REPO = 'https://github.com/jibaru/buildwithclerk'
 const path = (p: string) => `${REPO}/tree/main/${p}`
 
 /**
- * The catalog. Order is catalog number. Positions are tile coordinates on the 64×40 city map
- * (see GDD.md → Art direction → Map layout). Plaza at the centre, districts in a star.
+ * The catalog. Order is catalog number and the order of places along the road. Only products that
+ * exist today are listed; ideas live in docs/CATALOG.md → Backlog until they ship.
  */
 export const projects: Project[] = [
   {
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     status: 'building',
     milestone: 'M1',
     platforms: ['web'],
-    stack: ['Next.js 16', 'Three.js', 'Tailwind v4', 'next-intl'],
+    stack: ['Next.js 16', 'Canvas 2D', 'Tailwind v4', 'next-intl'],
     heroFeature: 'custom-ui-elements',
     features: [
       feature('custom-ui-elements'),
@@ -32,343 +32,17 @@ export const projects: Project[] = [
       feature('user-metadata'),
       feature('backend-verification'),
     ],
-    links: { demo: 'https://buildwithclerk.com', repo: path('apps/web'), path: 'apps/web' },
+    links: { demo: 'https://buildwithclerk.crafter.run', repo: path('apps/web'), path: 'apps/web' },
     city: { district: 'plaza', position: { x: 30, y: 17 }, sprite: 'building-hq' },
-  },
-  {
-    slug: 'last-run',
-    number: 1,
-    title: 'Last Run',
-    tagline: {
-      en: 'Play anonymously. Die. Claim the run with a passkey.',
-      es: 'Juega anónimo. Muere. Reclama la partida con un passkey.',
-    },
-    description: {
-      en: 'A browser roguelike with 60-second deterministic runs. Nobody signs in to play. When you die, "claim this run" creates your account with a passkey and the server replays your input log before your score enters the leaderboard.',
-      es: 'Un roguelike de navegador con partidas deterministas de 60 segundos. Nadie inicia sesión para jugar. Al morir, "claim this run" crea tu cuenta con un passkey y el servidor reproduce tu log de inputs antes de que tu score entre al leaderboard.',
-    },
-    status: 'planned',
-    milestone: 'M2',
-    platforms: ['web'],
-    stack: ['Phaser 4', 'Hono', 'Postgres'],
-    heroFeature: 'passkeys',
-    features: [feature('passkeys'), feature('anonymous-to-account'), feature('backend-verification')],
-    links: { demo: null, repo: path('examples/last-run'), path: 'examples/last-run' },
-    city: { district: 'arcade', position: { x: 27, y: 5 }, sprite: 'building-lastrun' },
-  },
-  {
-    slug: 'couch-code',
-    number: 2,
-    title: 'Couch Code',
-    tagline: {
-      en: 'A party game for your TV. Sign in from your phone with a code.',
-      es: 'Un party game para tu TV. Inicia sesión desde el celular con un código.',
-    },
-    description: {
-      en: 'Jackbox-style guessing of what code snippets print. The TV or desktop (Godot) shows a short code and you approve it from your phone. A Go game server verifies Clerk JWTs on the WebSocket handshake, and the matchmaker talks to room servers with M2M tokens.',
-      es: 'Adivina qué imprime cada snippet, estilo Jackbox. La TV o el escritorio (Godot) muestra un código corto y lo apruebas desde el celular. Un game server en Go verifica JWTs de Clerk en el handshake del WebSocket y el matchmaker habla con los room servers con tokens M2M.',
-    },
-    status: 'planned',
-    milestone: 'M7',
-    platforms: ['desktop', 'tv', 'backend'],
-    stack: ['Godot 4', 'Go', 'WebSockets'],
-    heroFeature: 'device-flow',
-    features: [feature('device-flow'), feature('go-sdk'), feature('m2m-tokens')],
-    links: { demo: null, repo: path('examples/couch-code'), path: 'examples/couch-code' },
-    city: { district: 'arcade', position: { x: 34, y: 4 }, sprite: 'building-couchcode' },
-  },
-  {
-    slug: 'postal-chess',
-    number: 3,
-    title: 'Postal Chess',
-    tagline: {
-      en: 'Async chess where the challenge link creates your friend’s account.',
-      es: 'Ajedrez asíncrono donde el link de reto crea la cuenta de tu amigo.',
-    },
-    description: {
-      en: 'Turn-based chess by notification. Challenge a friend with a link that is a Clerk invitation; their account exists the moment they accept. Native Apple and Google sign-in on Expo, push delivered to the right user.',
-      es: 'Ajedrez por turnos vía notificaciones. Reta a un amigo con un link que es una invitación de Clerk; su cuenta existe en cuanto acepta. Apple y Google nativos en Expo, push al usuario correcto.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['mobile'],
-    stack: ['Expo', 'Hono'],
-    heroFeature: 'invitations',
-    features: [feature('invitations'), feature('expo-sdk')],
-    links: { demo: null, repo: path('examples/postal-chess'), path: 'examples/postal-chess' },
-    city: { district: 'arcade', position: { x: 21, y: 8 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'uptime-pages',
-    number: 4,
-    title: 'Uptime Pages',
-    tagline: {
-      en: 'Status pages where every customer gets their own domain, roles and SSO.',
-      es: 'Status pages donde cada cliente tiene su dominio, roles y SSO.',
-    },
-    description: {
-      en: 'Multi-tenant status pages. Each organization gets a satellite domain (status.customer.com), admin/responder/viewer roles, SAML against its own IdP, and a plan billed to the org. Gating with has() everywhere.',
-      es: 'Status pages multi-tenant. Cada organización tiene un dominio satélite (status.cliente.com), roles admin/responder/viewer, SAML contra su propio IdP y un plan facturado a la org. Control de acceso con has() en todas partes.',
-    },
-    status: 'planned',
-    milestone: 'M5',
-    platforms: ['web', 'backend'],
-    stack: ['Next.js', 'Postgres', 'Drizzle'],
-    heroFeature: 'organizations',
-    features: [
-      feature('organizations'),
-      feature('custom-roles'),
-      feature('saml'),
-      feature('billing-b2b'),
-      feature('satellite-domains'),
-      feature('has-helper'),
-    ],
-    links: { demo: null, repo: path('examples/uptime-pages'), path: 'examples/uptime-pages' },
-    city: { district: 'downtown', position: { x: 44, y: 15 }, sprite: 'building-uptime' },
-  },
-  {
-    slug: 'relay',
-    number: 5,
-    title: 'Relay',
-    tagline: {
-      en: 'A webhook relay with API keys, M2M and an MCP server.',
-      es: 'Un relay de webhooks con API keys, M2M y un servidor MCP.',
-    },
-    description: {
-      en: 'Receive, inspect and replay webhooks. Customers authenticate with Clerk API keys, internal services with M2M tokens, and third parties through Clerk as an OAuth provider. Ships an MCP server so agents can replay deliveries.',
-      es: 'Recibe, inspecciona y reenvía webhooks. Los clientes se autentican con API keys de Clerk, los servicios internos con tokens M2M y los terceros con Clerk como proveedor OAuth. Incluye un servidor MCP para que los agentes reenvíen entregas.',
-    },
-    status: 'planned',
-    milestone: 'M4',
-    platforms: ['web', 'backend'],
-    stack: ['Next.js', 'Hono', 'Postgres'],
-    heroFeature: 'api-keys',
-    features: [feature('api-keys'), feature('m2m-tokens'), feature('oauth-provider'), feature('mcp')],
-    links: { demo: null, repo: path('examples/relay'), path: 'examples/relay' },
-    city: { district: 'terminal', position: { x: 42, y: 5 }, sprite: 'building-relay' },
-  },
-  {
-    slug: 'till',
-    number: 6,
-    title: 'Till',
-    tagline: {
-      en: 'A point of sale where cashiers switch in under a second.',
-      es: 'Un punto de venta donde los cajeros cambian en menos de un segundo.',
-    },
-    description: {
-      en: 'Tablet POS. The store is an organization, every cashier a member. Multi-session keeps everyone signed in on the shared device so switching is instant; refunds need org:refunds:manage; charging keeps working when the network drops.',
-      es: 'POS para tablet. La tienda es una organización, cada cajero un miembro. Multi-sesión mantiene a todos autenticados en el dispositivo compartido y el cambio es instantáneo; los refunds exigen org:refunds:manage; cobrar sigue funcionando sin red.',
-    },
-    status: 'planned',
-    milestone: 'M8',
-    platforms: ['mobile', 'web'],
-    stack: ['Expo', 'Hono', 'SQLite'],
-    heroFeature: 'multi-session',
-    features: [feature('multi-session'), feature('custom-roles'), feature('organizations')],
-    links: { demo: null, repo: path('examples/till'), path: 'examples/till' },
-    city: { district: 'market', position: { x: 27, y: 30 }, sprite: 'building-till' },
-  },
-  {
-    slug: 'frequency',
-    number: 7,
-    title: 'Frequency',
-    tagline: {
-      en: 'Podcasts and video behind plans, with sign-in on your TV.',
-      es: 'Podcasts y video detrás de planes, con sign-in en tu TV.',
-    },
-    description: {
-      en: 'A media platform with free and paid tiers via Clerk Billing. The Python API signs media URLs only for valid sessions with the right plan. /tv is a ten-foot UI that signs in with the device flow.',
-      es: 'Una plataforma de media con tiers gratis y pago vía Clerk Billing. La API en Python firma URLs de media solo para sesiones válidas con el plan correcto. /tv es una UI de diez pies que inicia sesión con el device flow.',
-    },
-    status: 'planned',
-    milestone: 'M6',
-    platforms: ['web', 'tv', 'backend'],
-    stack: ['Next.js', 'FastAPI', 'Postgres'],
-    heroFeature: 'billing-b2c',
-    features: [
-      feature('billing-b2c'),
-      feature('has-helper'),
-      feature('device-flow'),
-      feature('backend-verification'),
-    ],
-    links: { demo: null, repo: path('examples/frequency'), path: 'examples/frequency' },
-    city: { district: 'broadcast', position: { x: 8, y: 15 }, sprite: 'building-frequency' },
-  },
-  {
-    slug: 'margin',
-    number: 8,
-    title: 'Margin',
-    tagline: {
-      en: 'An embeddable comments widget that works on any domain.',
-      es: 'Un widget de comentarios embebible que funciona en cualquier dominio.',
-    },
-    description: {
-      en: 'Disqus-style comments any site can embed. Clerk runs inside a third-party iframe across arbitrary domains using satellite domains, with popups instead of redirects where third-party cookies are blocked.',
-      es: 'Comentarios estilo Disqus que cualquier sitio puede embeber. Clerk corre dentro de un iframe de terceros en dominios arbitrarios usando dominios satélite, con popups en lugar de redirects donde las cookies de terceros están bloqueadas.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['web', 'backend'],
-    stack: ['React', 'Hono'],
-    heroFeature: 'satellite-domains',
-    features: [feature('satellite-domains')],
-    links: { demo: null, repo: path('examples/margin'), path: 'examples/margin' },
-    city: { district: 'broadcast', position: { x: 14, y: 15 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'relay-cli',
-    number: 9,
-    title: 'relay CLI',
-    tagline: {
-      en: 'A CLI that signs in through the browser, or with a code when there is none.',
-      es: 'Un CLI que inicia sesión por el navegador, o con un código cuando no hay uno.',
-    },
-    description: {
-      en: 'The command line for Relay. OAuth with PKCE and a localhost callback on a laptop, the device flow over SSH or in CI, tokens in the OS keychain, --json on every command, org switching, and API keys for pipelines. Designed so an agent can drive it safely.',
-      es: 'La línea de comandos de Relay. OAuth con PKCE y callback en localhost en una laptop, device flow por SSH o en CI, tokens en el keychain del sistema, --json en cada comando, cambio de org y API keys para pipelines. Diseñado para que un agente pueda usarlo con seguridad.',
-    },
-    status: 'planned',
-    milestone: 'M4',
-    platforms: ['cli'],
-    stack: ['Node', 'Commander', 'keytar'],
-    heroFeature: 'oauth-pkce',
-    features: [feature('oauth-pkce'), feature('device-flow'), feature('api-keys')],
-    links: { demo: null, repo: path('examples/relay-cli'), path: 'examples/relay-cli' },
-    city: { district: 'terminal', position: { x: 48, y: 5 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'snips',
-    number: 10,
-    title: 'Snips',
-    tagline: {
-      en: 'Team snippets in VS Code, signed in without leaving the editor.',
-      es: 'Snippets de equipo en VS Code, con sesión sin salir del editor.',
-    },
-    description: {
-      en: 'A VS Code extension that syncs snippets per organization. Authenticates with the device flow from inside the editor; the active org decides which snippets you see.',
-      es: 'Una extensión de VS Code que sincroniza snippets por organización. Se autentica con el device flow desde el editor; la org activa decide qué snippets ves.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['extension'],
-    stack: ['VS Code API', 'Hono'],
-    heroFeature: 'device-flow',
-    features: [feature('device-flow'), feature('organizations')],
-    links: { demo: null, repo: path('examples/snips'), path: 'examples/snips' },
-    city: { district: 'terminal', position: { x: 54, y: 5 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'clip',
-    number: 11,
-    title: 'Clip',
-    tagline: {
-      en: 'A read-later extension that shares its session with the web app.',
-      es: 'Una extensión de leer-después que comparte sesión con la web app.',
-    },
-    description: {
-      en: 'Save pages from a Chrome extension and read them in the web app. The extension uses the web app as its sync host, so signing in once signs you in everywhere.',
-      es: 'Guarda páginas desde una extensión de Chrome y léelas en la web app. La extensión usa la web app como sync host, así que iniciar sesión una vez te autentica en ambos.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['extension', 'web'],
-    stack: ['Plasmo', 'Next.js'],
-    heroFeature: 'sync-host',
-    features: [feature('sync-host'), feature('chrome-extension')],
-    links: { demo: null, repo: path('examples/clip'), path: 'examples/clip' },
-    city: { district: 'terminal', position: { x: 60, y: 5 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'linker',
-    number: 12,
-    title: 'Linker',
-    tagline: {
-      en: 'A Discord bot where /link mirrors your org roles into the server.',
-      es: 'Un bot de Discord donde /link refleja tus roles de la org en el servidor.',
-    },
-    description: {
-      en: 'Type /link, approve in the browser with Clerk as the OAuth provider, and your Discord roles follow your organization roles. Webhooks keep them in sync when roles change.',
-      es: 'Escribe /link, aprueba en el navegador con Clerk como proveedor OAuth y tus roles de Discord siguen a tus roles de la organización. Webhooks los mantienen sincronizados cuando cambian.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['bot'],
-    stack: ['Discord.js', 'Hono'],
-    heroFeature: 'oauth-provider',
-    features: [feature('oauth-provider'), feature('webhooks'), feature('custom-roles')],
-    links: { demo: null, repo: path('examples/linker'), path: 'examples/linker' },
-    city: { district: 'terminal', position: { x: 46, y: 12 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'concierge',
-    number: 13,
-    title: 'Concierge',
-    tagline: {
-      en: 'An AI agent that acts on your behalf with scoped tokens and consent.',
-      es: 'Un agente de IA que actúa en tu nombre con tokens con scopes y consentimiento.',
-    },
-    description: {
-      en: 'Ask an agent to replay last night’s failed webhooks. It calls Relay’s API with an OAuth token scoped to exactly that, after you approve on a consent screen, and reaches the same API through MCP.',
-      es: 'Pídele a un agente que reenvíe los webhooks fallidos de anoche. Llama a la API de Relay con un token OAuth con el scope justo, tras aprobar en una pantalla de consentimiento, y llega a la misma API vía MCP.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['agent', 'web'],
-    stack: ['Vercel AI SDK', 'Next.js'],
-    heroFeature: 'oauth-provider',
-    features: [feature('oauth-provider'), feature('mcp')],
-    links: { demo: null, repo: path('examples/concierge'), path: 'examples/concierge' },
-    city: { district: 'terminal', position: { x: 54, y: 12 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'vault',
-    number: 14,
-    title: 'Vault',
-    tagline: {
-      en: 'A wallet where sending money asks you to prove it’s you again.',
-      es: 'Una wallet donde enviar dinero te pide probar que eres tú otra vez.',
-    },
-    description: {
-      en: 'Sending money triggers reverification with a passkey. Manage your devices, see active sessions, sign out everywhere. Sensitive actions have short session lifetimes.',
-      es: 'Enviar dinero dispara reverificación con passkey. Gestiona tus dispositivos, ve las sesiones activas, cierra sesión en todas partes. Las acciones sensibles tienen sesiones cortas.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['web', 'backend'],
-    stack: ['Next.js', 'Postgres'],
-    heroFeature: 'reverification',
-    features: [feature('reverification'), feature('passkeys'), feature('sessions-api')],
-    links: { demo: null, repo: path('examples/vault'), path: 'examples/vault' },
-    city: { district: 'downtown', position: { x: 50, y: 15 }, sprite: 'building-scaffold' },
-  },
-  {
-    slug: 'exodus',
-    number: 15,
-    title: 'Exodus',
-    tagline: {
-      en: 'Migrate from NextAuth or Auth0 to Clerk with zero downtime.',
-      es: 'Migra de NextAuth o Auth0 a Clerk sin downtime.',
-    },
-    description: {
-      en: 'A dual-run migration: users keep signing in with their old passwords while hashes are imported lazily into Clerk, until the old system can be switched off.',
-      es: 'Una migración en paralelo: los usuarios siguen iniciando sesión con sus contraseñas antiguas mientras los hashes se importan a Clerk de forma perezosa, hasta apagar el sistema viejo.',
-    },
-    status: 'planned',
-    milestone: null,
-    platforms: ['web', 'backend'],
-    stack: ['Next.js', 'Postgres'],
-    heroFeature: 'user-import',
-    features: [feature('user-import')],
-    links: { demo: null, repo: path('examples/exodus'), path: 'examples/exodus' },
-    city: { district: 'downtown', position: { x: 56, y: 15 }, sprite: 'building-scaffold' },
   },
   // ---------------------------------------------------------------------------------------
   // Products from the Jibaru, crafter-station and crafter-games repositories (added 2026-11).
   // They live in their own repositories; `links.path` is null and the page links to the repo.
+  // The planned in-repo examples were removed on 2026-12-04: the gallery only lists what exists.
   // ---------------------------------------------------------------------------------------
   {
     slug: 'petdex',
-    number: 16,
+    number: 1,
     title: 'Petdex',
     tagline: {
       en: 'Clerk as the OAuth provider for a CLI and three native desktop apps.',
@@ -395,7 +69,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'humans',
-    number: 17,
+    number: 2,
     title: 'Humans',
     tagline: {
       en: 'Clerk API Keys for a protected directory, with organizations and webhooks.',
@@ -423,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'crafter-run',
-    number: 18,
+    number: 3,
     title: 'Crafter Station',
     tagline: {
       en: 'A CLI that signs in with OAuth PKCE against Clerk, and an API that accepts its tokens.',
@@ -454,7 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'blaze',
-    number: 19,
+    number: 4,
     title: 'Blaze',
     tagline: {
       en: 'An MCP server protected by Clerk: agents provision databases with your identity.',
@@ -485,7 +159,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'makeables',
-    number: 20,
+    number: 5,
     title: 'Makeables',
     tagline: {
       en: 'Device flow for the CLI, Billing plans gated with has() on the web.',
@@ -517,7 +191,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clerk-anywhere',
-    number: 21,
+    number: 6,
     title: 'Clerk Anywhere',
     tagline: {
       en: 'Clerk sign-in on retro consoles, even without a network.',
@@ -538,7 +212,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clerk-van-run',
-    number: 22,
+    number: 7,
     title: 'Clerk Van Run',
     tagline: {
       en: 'One lap in the Clerk Van. Claim your time with a passkey.',
@@ -563,7 +237,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'c3-chat',
-    number: 23,
+    number: 8,
     title: 'C3.chat',
     tagline: {
       en: 'One chat for every AI model, on web and Expo with a single Clerk app.',
@@ -585,7 +259,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'uploadx',
-    number: 24,
+    number: 9,
     title: 'uploadx',
     tagline: {
       en: 'A self-hosted UploadThing: device flow in the CLI, OAuth tokens in the dashboard API.',
@@ -606,7 +280,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'crafter-crm',
-    number: 25,
+    number: 10,
     title: 'Crafter CRM',
     tagline: {
       en: 'A CLI-first CRM: browser or device login, and an MCP server on the same API.',
@@ -627,7 +301,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'elements',
-    number: 26,
+    number: 11,
     title: 'Elements',
     tagline: {
       en: 'shadcn/ui blocks for sign-in, sign-up, waitlist and orgs, built on Clerk hooks.',
@@ -652,7 +326,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'maca',
-    number: 27,
+    number: 12,
     title: 'Maca',
     tagline: {
       en: 'Voice-to-text for macOS: an account on the web, mirrored to Postgres by webhooks.',
@@ -678,7 +352,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'latex-api',
-    number: 28,
+    number: 13,
     title: 'LaTeX API',
     tagline: {
       en: 'A Clerk session on the dashboard mints the API keys the compile endpoint accepts.',
