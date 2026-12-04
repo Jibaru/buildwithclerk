@@ -579,7 +579,8 @@ export const projects: Project[] = [
     stack: ['Next.js', 'Expo', 'AI SDK'],
     heroFeature: 'expo-sdk',
     features: [feature('expo-sdk'), feature('custom-ui-elements'), feature('backend-verification')],
-    links: { demo: 'https://cs.chat', repo: 'https://github.com/crafter-station/cs.chat', path: null },
+    // cs.chat no longer points at the product (2026-12-04); the repo stays.
+    links: { demo: null, repo: 'https://github.com/crafter-station/cs.chat', path: null },
     city: { district: 'broadcast', position: { x: 8, y: 22 }, sprite: 'building-c3chat' },
   },
   {
